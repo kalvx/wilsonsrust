@@ -6,7 +6,7 @@ The site collects original games, character and local-AI experiments, everyday a
 
 ## Experience
 
-- Large floating project images and a locally rendered interactive 3D sculpture.
+- One modest Kalbo badge in the opening, with a subtle locally rendered 3D background.
 - Compact project catalog with filters and individual case studies.
 - Dedicated wiki and compendium portals.
 - Edition register for associated applications and tools.
@@ -31,7 +31,7 @@ The generated `app.js` is a classic script so core navigation, catalog dialogs a
 node scripts/serve.mjs
 ```
 
-Open `http://127.0.0.1:47971/`. The optional sculpture falls back to the image composition if WebGL or its module cannot load.
+Open `http://127.0.0.1:47971/`. The optional sculpture falls back to the supplied badge if WebGL or its module cannot load.
 
 ## Hosting
 
