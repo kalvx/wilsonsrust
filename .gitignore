@@ -1,0 +1,7 @@
+notes/
+_site/
+.tmp/
+*.log
+node_modules/
+*.zip
+scripts/publish*.py
