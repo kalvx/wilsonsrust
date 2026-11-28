@@ -6,7 +6,7 @@ The site collects original games, character and local-AI experiments, everyday a
 
 ## Experience
 
-- One modest Kalbo badge in the opening, with a subtle locally rendered 3D background.
+- One modest Kalbo badge in the opening, at 30% of the previous size, leaving the interactive 3D background visible.
 - Compact project catalog with filters and individual case studies.
 - Dedicated wiki and compendium portals.
 - Edition register for associated applications and tools.
@@ -47,7 +47,7 @@ Public source availability does not grant additional rights to original artwork,
 
 ## The listening room
 
-The first public selection is the supplied Basty (1), followed by Bastok Markets and Olbitch. These are prepared MP3 listening copies with loudness balanced to -16 LUFS / -1.5 dBTP; originals remain untouched. Media loads on demand, with no autoplay and repeat off by default. The browser or operating system can still restrict automatic continuation after a track ends; Play remains available.
+The first public selection is the supplied Basty (1), followed by Bastok Markets, Olbitch, Willows Bend, Whispers of the Past (remix v2) Savory Bliss, Ronfaure — Remix, Six Shooter Shadow Cowboy, Rivals in the Dust and Sandy Saxophone. Ronfaure is labelled as a remix, with the original music credited to Nobuo Uematsu as supplied by the creator. Savory Bliss is a 33-second demo. These are prepared MP3 listening copies with loudness balanced to -16 LUFS / -1.5 dBTP; originals remain untouched. Media loads on demand, with no autoplay and repeat off by default. The browser or operating system can still restrict automatic continuation after a track ends; Play remains available.
 
 “Add local songs” and “Open a folder” create in-memory playback URLs. They do not upload, publish or persist the selected recordings. The user must choose files, and closing the tab releases its local library. Browser-supported audio formats can be played; unsupported files show a recoverable error.
 
