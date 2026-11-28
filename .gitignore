@@ -5,3 +5,7 @@ _site/
 node_modules/
 *.zip
 scripts/publish*.py
+
+# Retained local copies of superseded game-only audio; excluded from publication.
+assets/lab-score.ogg
+assets/lab-ambience.ogg

@@ -10,15 +10,15 @@ The site collects original games, character and local-AI experiments, everyday a
 - Compact project catalog with filters and individual case studies.
 - Dedicated wiki and compendium portals.
 - Edition register for associated applications and tools.
-- Opt-in music, interface sounds and an interactive signal sketch.
+- A dedicated archive stereo with a curated playlist, search, seek, volume, shuffle, repeat and private local file/folder playback. No game soundtrack or separate background loop.
 - Desktop and mobile CSS layouts, keyboard-accessible dialogs and reduced-motion controls.
 - Existing PayPal hosted checkout referenced from the creator’s High Noon support page. The site itself does not process payments or collect card information.
 
 ## Edit the site
 
-`projects.mjs` contains the public catalog, project links and `SITE.donationUrl`. `index.html` contains the page structure and edition register. `style.css` contains the layouts. `app.mjs` contains interactions; `sculpture.mjs` contains the optional Three.js enhancement.
+`music.mjs` contains the public track catalog; `stereo.mjs` controls the player. `projects.mjs` contains the public project catalog, project links and `SITE.donationUrl`. `index.html` contains the page structure and edition register. `style.css` contains the layouts. `app.mjs` contains interactions; `sculpture.mjs` contains the optional Three.js enhancement.
 
-After changing `projects.mjs` or `app.mjs`, run:
+After changing `projects.mjs`, `music.mjs`, `stereo.mjs` or `app.mjs`, run:
 
 ```sh
 node scripts/build.mjs
@@ -41,6 +41,16 @@ GitHub Pages serves the repository root. All public assets and runtime libraries
 
 Creative direction and original projects: Kalvin W. / wilsonsrust / Kalvx / intheoryCR.
 
-Selected original project artwork and supplied Mindspace score are included for the portfolio. Three.js is provided under its MIT license; see `vendor/THREE-LICENSE.txt`. The fan-project descriptions identify the existing game worlds and do not claim ownership or endorsement of their original intellectual property. Linked archives retain their own sources and licensing notices.
+Selected original project artwork and selected recordings supplied by the creator are included for the portfolio. Three.js is provided under its MIT license; see `vendor/THREE-LICENSE.txt`. The fan-project descriptions identify the existing game worlds and do not claim ownership or endorsement of their original intellectual property. Linked archives retain their own sources and licensing notices.
 
 Public source availability does not grant additional rights to original artwork, audio or project branding.
+
+## The listening room
+
+The first public selection is the supplied Basty (1), followed by Bastok Markets and Olbitch. These are prepared MP3 listening copies with loudness balanced to -16 LUFS / -1.5 dBTP; originals remain untouched. Media loads on demand, with no autoplay and repeat off by default. The browser or operating system can still restrict automatic continuation after a track ends; Play remains available.
+
+“Add local songs” and “Open a folder” create in-memory playback URLs. They do not upload, publish or persist the selected recordings. The user must choose files, and closing the tab releases its local library. Browser-supported audio formats can be played; unsupported files show a recoverable error.
+
+To add a public selection, prepare a web copy under `assets/music/`, add a record to `music.mjs`, rebuild `app.js`, run verification and commit/publish the changes. Public song titles can change independently of the original source filenames. Keep local source paths, ownership review notes and candidate inventories in ignored `notes/`.
+
+A whole-drive archive needs a planned media host and explicit selection, not bulk source-file uploads. GitHub Pages limits a published site to 1 GB: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits . The player catalog can be extended to approved media URLs when that storage is selected.
