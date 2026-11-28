@@ -1,3 +1,6 @@
+export function mergeHostedTracks(library,tracks){
+  for(const track of tracks){const found=library.findIndex(t=>t.id===track.id||(t.title.toLowerCase()===track.title.toLowerCase()&&t.artist===track.artist));if(found>=0)library[found]={...track,local:false};else library.push({...track,local:false});}
+}
 export function formatTime(seconds){
   if(!Number.isFinite(seconds)||seconds<0)return '0:00';
   return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
@@ -106,5 +109,17 @@ export function createStereo({root,tracks,audio=new Audio(),onState=()=>{},urlAP
   onAudio('error',()=>{audio.pause();status('This audio could not be loaded or is not supported by this browser. Choose another selection.');update();});
   if(mediaSession)for(const [action,fn] of Object.entries({play,pause,previoustrack:()=>step(-1),nexttrack:()=>step(1),seekto:details=>{if(Number.isFinite(details.seekTime)&&Number.isFinite(audio.duration)){audio.currentTime=Math.max(0,Math.min(audio.duration,details.seekTime));progress();}}}))try{mediaSession.setActionHandler(action,fn);}catch{}
   renderLibrary();update();progress();status('Basty (1) is queued. Press Play to listen.');
-  return {play,pause,select,step,addFiles,state,destroy(){destroyed=true;generation++;audio.pause();audio.removeAttribute('src');audio.load();for(const [target,type,fn]of listeners)target.removeEventListener(type,fn);for(const [type,fn]of audioListeners)audio.removeEventListener(type,fn);for(const url of objectURLs)urlAPI.revokeObjectURL(url);}};
+  function addHostedTracks(tracks){mergeHostedTracks(library,tracks);renderLibrary();update();}
+  return {play,pause,select,step,addFiles,addHostedTracks,state,destroy(){destroyed=true;generation++;audio.pause();audio.removeAttribute('src');audio.load();for(const [target,type,fn]of listeners)target.removeEventListener(type,fn);for(const [type,fn]of audioListeners)audio.removeEventListener(type,fn);for(const url of objectURLs)urlAPI.revokeObjectURL(url);}};
+}
+export function createMiniPlayer({button,title,tracks,audio=new Audio()}){
+  const library=tracks.map(t=>({...t}));let index=0;
+  audio.preload='none';audio.volume=.6;audio.loop=false;
+  function update(){const playing=!audio.paused;button.textContent=playing?'Pause':'Play';button.setAttribute('aria-pressed',String(playing));button.setAttribute('aria-label',(playing?'Pause ':'Play ')+(library[index]?.title||'music'));title.textContent=library[index]?.title||'Recording archive';}
+  async function play(){if(!audio.getAttribute('src'))audio.src=library[index].src;try{await audio.play();update();}catch{button.textContent='Retry';button.setAttribute('aria-label','Retry music playback');}}
+  button.addEventListener('click',()=>{if(audio.paused)return play();audio.pause();update();});
+  audio.addEventListener('play',update);audio.addEventListener('pause',update);
+  audio.addEventListener('ended',()=>{if(index+1<library.length){index++;audio.src=library[index].src;return play();}audio.pause();index=0;audio.removeAttribute('src');update();});
+  audio.addEventListener('error',()=>{audio.pause();button.textContent='Retry';title.textContent='Open the full stereo to choose another song';});
+  update();return {addTracks(tracks){mergeHostedTracks(library,tracks);}};
 }

@@ -1,6 +1,7 @@
 import {SITE,PROJECTS,CATEGORIES} from './projects.mjs';
 import {TRACKS} from './music.mjs';
-import {createStereo} from './stereo.mjs';
+import {createMiniPlayer} from './stereo.mjs';
+import {loadHostedTracks} from './library.mjs';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;try{const v=localStorage.getItem('wr-motion');if(v!==null)reduced=v==='reduced';}catch{}
 let sculpture,selected='all';document.body.classList.add('js-ready');document.body.classList.toggle('reduced-motion',reduced);
@@ -19,8 +20,8 @@ for(const dialog of [projectDialog,creditsDialog]){dialog.querySelector('.dialog
 $('#credits-open').addEventListener('click',()=>{returnFocus=document.activeElement;creditsDialog.showModal();document.body.classList.add('dialog-open');});
 const menu=$('.menu-toggle');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));$('#mobile-nav').hidden=!open;menu.querySelector('span').textContent=open?'−':'+';});$('#mobile-nav').addEventListener('click',e=>{if(e.target.closest('a')){menu.setAttribute('aria-expanded','false');$('#mobile-nav').hidden=true;menu.querySelector('span').textContent='+';}});
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(other=>other.setAttribute('aria-pressed',String(other===b)));sculpture?.setMode(mode);$('#artifact-state').textContent=mode.toUpperCase()+' FORM / ACTIVE';if(mode==='archives')document.getElementById('archives').scrollIntoView({behavior:reduced?'instant':'smooth'});else{selected=mode==='intelligence'?'intelligence':'worlds';renderProjects();document.getElementById('work').scrollIntoView({behavior:reduced?'instant':'smooth'});}}));
-const stereo=createStereo({root:$('#stereo'),tracks:TRACKS,onState:({playing,track})=>{const button=$('#sound-toggle');button.setAttribute('aria-pressed',String(playing));button.querySelector('span').textContent=playing?'Pause music':'Play music';button.setAttribute('aria-label',playing?'Pause music':'Play '+(track?.title||'music'));}});
-$('#sound-toggle').addEventListener('click',()=>stereo.state().playing?stereo.pause():stereo.play());
+const miniPlayer=createMiniPlayer({button:$('#mini-play'),title:$('#mini-track'),tracks:TRACKS});
+loadHostedTracks().then(tracks=>miniPlayer.addTracks(tracks));
 motionButton.addEventListener('click',()=>{reduced=!reduced;document.body.classList.toggle('reduced-motion',reduced);motionButton.setAttribute('aria-pressed',String(reduced));motionButton.textContent=reduced?'Motion reduced':'Reduce motion';try{localStorage.setItem('wr-motion',reduced?'reduced':'full');}catch{}sculpture?.setReduced(reduced);drawSignal(performance.now());});
 if(SITE.donationUrl){const link=$('#donate-link');link.href=SITE.donationUrl;link.hidden=false;$('#support-pending').hidden=true;}
 const signal=$('#signal-canvas'),ctx=signal.getContext('2d');let complexity=4,energy=6,burst=0,signalVisible=false,lastSignal=0;
